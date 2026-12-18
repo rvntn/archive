@@ -17,7 +17,7 @@
     let isRecording = false;
 
     function initRecorderButton() {
-        // Membuat tombol antarmuka untuk kontrol rekaman
+        // tombol antarmuka kontrol rekaman
         const btn = document.createElement('button');
         btn.innerText = 'Mulai Rekam';
         btn.style.position = 'fixed';
@@ -54,11 +54,11 @@
     function startRecording(video, btn) {
         recordedChunks = [];
 
-        // Kompatibilitas untuk berbagai browser
+        // Kompatibilitas
         const stream = video.captureStream ? video.captureStream() : video.mozCaptureStream();
 
         try {
-            // Memprioritaskan codec vp9 jika didukung
+            // codec vp9
             mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm; codecs=vp9' });
         } catch (e) {
             console.warn('MIME Type tidak didukung, beralih ke pengaturan bawaan browser.');
@@ -75,7 +75,7 @@
             const blob = new Blob(recordedChunks, { type: 'video/webm' });
             const url = URL.createObjectURL(blob);
 
-            // Membuat elemen tautan fiktif untuk memicu pengunduhan
+            // tautan fiktif
             const a = document.createElement('a');
             a.style.display = 'none';
             a.href = url;
@@ -92,19 +92,17 @@
         mediaRecorder.start();
         isRecording = true;
         btn.innerText = 'Hentikan & Unduh';
-        btn.style.backgroundColor = '#188038'; // Warna hijau saat merekam
+        btn.style.backgroundColor = '#188038'; // merekam
     }
 
     function stopRecording(btn) {
         mediaRecorder.stop();
         isRecording = false;
         btn.innerText = 'Mulai Rekam';
-        btn.style.backgroundColor = '#d93025'; // Kembali ke warna merah
+        btn.style.backgroundColor = '#d93025';
     }
 
-    // Menginisialisasi tombol setelah halaman selesai dimuat sepenuhnya
     window.addEventListener('load', () => {
-        // Penundaan kecil untuk memastikan elemen video DPlayer selesai di-*render*
         setTimeout(initRecorderButton, 2000);
     });
 })();
